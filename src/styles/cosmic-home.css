@@ -37,8 +37,7 @@ body.dark-site {
 
 /* Each page keeps its own artwork (optimized JPEG copies of the original PNGs in /public). */
 body.cosmic-site { --page-art: url('/cosmic-main-bg.jpg'); --page-art-pos: center 68%; }
-body.about-cosmic-site { --page-art: url('/about-cosmic-bg.jpg'); }
-body.team-page { --page-art: url('/team-page-background.jpg'); }
+body.about-cosmic-site { --page-art: url('/team-page-background.jpg'); }
 body.domains-page { --page-art: url('/domains-page-background.jpg'); }
 
 /* Backdrop layer 1: the page artwork under a deep scrim. The scrim is darkest on the
@@ -318,7 +317,7 @@ body.about-cosmic-site .about-stats div:nth-child(2) { background: #101e39; }
 body.about-cosmic-site .about-stats dd { color: #7bcaff; }
 body.about-cosmic-site .about-stats dt { color: #b0c1dd; }
 
-body.about-cosmic-site .info-card {
+body.about-cosmic-site .info-card:not(.join-card) {
   background: #0a1428df;
   border-color: #83baff35;
   box-shadow: 0 12px 36px #0004;

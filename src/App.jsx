@@ -1,9 +1,8 @@
-import { BrowserRouter, Route, Routes } from 'react-router';
+import { BrowserRouter, Navigate, Route, Routes } from 'react-router';
 import Layout from './components/Layout.jsx';
 import Home from './pages/Home.jsx';
 import About from './pages/About.jsx';
 import Domains from './pages/Domains.jsx';
-import Team from './pages/Team.jsx';
 import NotFound from './pages/NotFound.jsx';
 
 export default function App() {
@@ -14,7 +13,8 @@ export default function App() {
           <Route index element={<Home />} />
           <Route path="about" element={<About />} />
           <Route path="domains" element={<Domains />} />
-          <Route path="team" element={<Team />} />
+          {/* The team page is now part of About us; keep old links working. */}
+          <Route path="team" element={<Navigate to="/about#team" replace />} />
           <Route path="*" element={<NotFound />} />
         </Route>
       </Routes>

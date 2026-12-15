@@ -3,6 +3,7 @@ import { Reveal } from '../hooks/useReveal.jsx';
 import { usePageTitle } from '../hooks/usePageTitle.js';
 import { useCountUp } from '../hooks/useCountUp.js';
 import PageHero, { AnimatedWords } from '../components/PageHero.jsx';
+import TeamSection from '../components/TeamSection.jsx';
 import lockup from '../assets/theinnovibe-brand-lockup.jpg';
 import { services } from '../services.js';
 import { projects } from '../projects.js';
@@ -84,7 +85,8 @@ export default function About() {
         jumps={[
           { href: '#who-we-are', label: 'Who we are' },
           { href: '#mission', label: 'Mission & vision' },
-          { href: '#values', label: 'Our values' }
+          { href: '#values', label: 'Our values' },
+          { href: '#team', label: 'Our team' }
         ]}
         visual={<AboutOrbit />}
       >
@@ -188,18 +190,17 @@ export default function About() {
         <Reveal className="about-connect-banner">
           <div className="about-banner-copy">
             <h3>Ready to see what we’re building?</h3>
-            <p>Explore our active domains and systems, or connect with the engineers and creators behind the vibe.</p>
+            <p>Explore our active domains and the systems we’re designing for them.</p>
           </div>
           <div className="about-banner-actions">
             <Link className="button button-primary" to="/domains">
               Explore our systems <span aria-hidden="true">→</span>
             </Link>
-            <Link className="button button-secondary" to="/team">
-              Meet the team
-            </Link>
           </div>
         </Reveal>
       </section>
+
+      <TeamSection />
     </>
   );
 }
