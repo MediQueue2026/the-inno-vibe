@@ -3,6 +3,7 @@ import { Reveal } from '../hooks/useReveal.jsx';
 import { usePageTitle } from '../hooks/usePageTitle.js';
 import { useCountUp } from '../hooks/useCountUp.js';
 import PageHero, { AnimatedWords } from '../components/PageHero.jsx';
+import SpaceBackground from '../components/SpaceBackground.jsx';
 import Approach from '../components/Approach.jsx';
 import TeamSection from '../components/TeamSection.jsx';
 import lockup from '../assets/theinnovibe-brand-lockup.jpg';
@@ -75,6 +76,7 @@ export default function About() {
   usePageTitle('About us');
   return (
     <>
+      <SpaceBackground />
       <PageHero
         variant="about"
         eyebrow="ABOUT US"

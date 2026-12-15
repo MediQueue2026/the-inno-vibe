@@ -2,7 +2,7 @@ import { Reveal } from '../hooks/useReveal.jsx';
 import { faqs } from '../faqs.js';
 import { projects } from '../projects.js';
 
-const builds = projects.filter(project => project.liveUrl);
+const builds = projects.filter(project => project.liveUrl && !project.landingOnly);
 
 // Native <details> elements: keyboard accessible, and the shared `name` keeps one open at a time.
 export default function Faq({ number = '05' }) {
