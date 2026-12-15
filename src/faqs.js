@@ -1,5 +1,5 @@
 // Questions shown in the FAQ section of the home page. Keep answers true to what the team
-// actually offers. `showBuilds: true` adds links to every project with a liveUrl (projects.js).
+// actually offers. `showBuilds: true` adds links to every project you can try, i.e. with a liveUrl that isn't landingOnly (projects.js).
 export const faqs = [
   {
     question: 'What kind of software do you build?',
@@ -27,7 +27,7 @@ export const faqs = [
   },
   {
     question: 'Can I try something you’ve built?',
-    answer: 'Yes. These are still being tested and developed, and you can open them today:',
+    answer: 'Yes. Here is what you can open today. It is still being tested:',
     showBuilds: true
   }
 ];

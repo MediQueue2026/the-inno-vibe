@@ -2,6 +2,7 @@
 //   audience     who it is for (plain language)
 //   stage        { label, note } — an honest, plain statement of where it stands
 //   previewLabel button text for liveUrl; say "test build"/"preview" until it has launched
+//   landingOnly  true when liveUrl is only the product's website, not the product itself
 //   outcome      null until there is a REAL, checkable result. When a project launches,
 //                add e.g. { value: '-35%', label: 'average waiting time', context: 'Pilot at <clinic>, 3 months',
 //                quote: '…', attribution: 'Name, Role, Organisation' } — the card then shows the
@@ -36,18 +37,19 @@ export const projects = [
     title: 'sahakara',
     icon: '⌂',
     iconClass: 'home-icon',
-    status: 'In development',
+    status: 'Testing',
     liveUrl: 'https://sahakara.theinnovibe.com/',
-    previewLabel: 'Open the preview',
+    landingOnly: true,
+    previewLabel: 'Visit the website',
     audience: 'Busy families and the household helpers they work with',
-    stage: { label: 'In development', note: 'A working preview is online while the core features are built.' },
+    stage: { label: 'In testing', note: 'The mobile app is being tested. Its website is already online.' },
     outcome: null,
     domain: 'Home & everyday living',
     domainSummary: 'Making household help simple, structured, and easy to coordinate.',
     category: 'HOME & EVERYDAY LIVING',
     tagline: 'A LITTLE HELP. A LOT OF HARMONY.',
     summary: 'Streamlined household coordination and help management in one place.',
-    description: 'Simplifies scheduling, task delegation, and daily household help management so homes run more smoothly.',
+    description: 'A mobile app that simplifies scheduling, task delegation, and daily household help management so homes run more smoothly.',
     challenge: 'Coordinating domestic help and recurring chores often creates daily miscommunication.',
     focus: [
       'Daily chore schedules & checklists',

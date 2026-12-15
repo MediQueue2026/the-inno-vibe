@@ -22,6 +22,7 @@ Run `npm run build` and upload the generated `dist/` folder to any static web ho
 - `src/styles/styles.css` contains the base layout; `src/styles/experience.css` contains the white-and-blue visual design (colour tokens are at the top of `styles.css`), responsive refinements, and CSS animations.
 - `src/scene/createIdeaScene.js` renders a procedural 3D light bulb with a glass shell, filament, metallic base, and floating geometric shapes. Pointer movement gently turns the bulb on devices with a mouse.
 - Scroll entrances reveal each section once. The Pause motion button stops ambient animation and the 3D animation loop. Reduced-motion preferences start the experience paused.
+- `src/scene/createSpaceScene.js` turns the About us artwork (`public/team-page-background.jpg`) into a 3D background, using `public/team-page-depth.png` as its depth map (white = near) and `public/team-page-sky.jpg` for the sky hidden behind the foreground. Replacing the artwork means redrawing both to match.
 - The renderer caps pixel density and suspends animation outside the viewport or while the tab is hidden.
 - The home hero shows only the 3D bulb. If WebGL is unavailable, that area stays empty.
 - Three.js is installed from npm and lazy-loaded in its own chunk, so the rest of the page renders first.
@@ -34,6 +35,6 @@ Run `npm run build` and upload the generated `dist/` folder to any static web ho
 - The home page hero uses only the interactive 3D bulb.
 - Product previews are explicitly labeled interface concepts, not actual product screenshots.
 - Contact links open an email to theinnovibe@gmail.com.
-- Products appear only on the Domains & systems page, not the home page. Each product's `status` in `src/projects.js` controls its label (MediQueue: In development; sahakara and Virtual Chem Lab: Requirement analysis).
+- Products appear only on the Domains & systems page, not the home page. Each product's `status` in `src/projects.js` controls its label (MediQueue and sahakara: Testing; Virtual Chem Lab: Requirement analysis).
 - Fonts are loaded from Google Fonts with local sans-serif fallbacks.
 

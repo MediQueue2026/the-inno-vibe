@@ -33,7 +33,7 @@ function StageNote({ project }) {
   );
 }
 
-const livePreviews = projects.filter(project => project.liveUrl).length;
+const livePreviews = projects.filter(project => project.liveUrl && !project.landingOnly).length;
 const countWord = n => ['No', 'One', 'Two', 'Three', 'Four', 'Five'][n] ?? String(n);
 
 export default function SelectedWork({ number = '02' }) {
@@ -44,7 +44,7 @@ export default function SelectedWork({ number = '02' }) {
         <h2>Ideas we&apos;ve turned into systems<span className="cyan">.</span></h2>
         <div className="work-heading-side">
           <p>
-            {countWord(projects.length)} products of our own, each at a different stage.
+            {countWord(projects.length)} products of our own, from early research to testing.
             {livePreviews > 0 && ` ${livePreviews === projects.length ? 'All' : countWord(livePreviews)} ${livePreviews === 1 ? 'has a public build' : 'have public builds'} you can open today.`}
           </p>
           <Link className="work-all-link" to="/domains#systems">
