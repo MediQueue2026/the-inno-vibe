@@ -128,37 +128,19 @@ function TeamDecor() {
   );
 }
 
-// The "Our team" part of the About us page: heading, filterable directory and the join card.
-export default function TeamSection() {
+// The "Our team" part of the About us page: heading and filterable directory.
+export default function TeamSection({ number = '04' }) {
   return (
-    <>
-      <section className="page-section team-section" id="team">
-        <TeamDecor />
-        <div className="section-wrap">
-          <Reveal className="team-heading">
-            <span className="eyebrow"><span className="section-number">04 /</span> OUR TEAM</span>
-            <h2>The people<br /><span className="gradient-text">behind the vibe.</span></h2>
-            <p>A small team that brings product design and software engineering together to build technology with purpose.</p>
-          </Reveal>
-          <TeamDirectory />
-        </div>
-      </section>
-
-      <section className="page-section" id="join">
-        <div className="section-wrap">
-          <Reveal className="info-card join-card">
-            <div className="join-card-copy">
-              <span className="eyebrow join-eyebrow"><span className="status-dot"></span> CAREERS & COLLABORATION</span>
-              <h3>Want to build with us?</h3>
-              <p>We’re always happy to hear from engineers, designers and problem-solvers who care about purposeful technology.</p>
-            </div>
-            <div className="join-card-actions">
-              <a className="button button-primary" href="mailto:theinnovibe@gmail.com?subject=Joining%20TheInnoVibe">Get in touch <span aria-hidden="true">↗</span></a>
-              <span className="join-email-hint">theinnovibe@gmail.com</span>
-            </div>
-          </Reveal>
-        </div>
-      </section>
-    </>
+    <section className="page-section team-section" id="team">
+      <TeamDecor />
+      <div className="section-wrap">
+        <Reveal className="team-heading">
+          <span className="eyebrow"><span className="section-number">{number} /</span> OUR TEAM</span>
+          <h2>The people<br /><span className="gradient-text">behind the vibe.</span></h2>
+          <p>A small team that brings product design and software engineering together to build technology with purpose.</p>
+        </Reveal>
+        <TeamDirectory />
+      </div>
+    </section>
   );
 }

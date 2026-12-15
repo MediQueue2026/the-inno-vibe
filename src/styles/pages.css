@@ -161,96 +161,6 @@ body.about-cosmic-site .about h2 {
   color: #ffffff;
 }
 
-.about-pillars {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  margin-top: 8px;
-}
-
-.about-pillar-item {
-  display: flex;
-  align-items: flex-start;
-  gap: 16px;
-  padding: 14px 18px;
-  border: 1px solid rgba(131, 186, 255, 0.2);
-  border-radius: 16px;
-  background: rgba(9, 20, 44, 0.55);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  transition: transform .3s var(--ease-out), border-color .3s, background .3s;
-}
-
-.about-pillar-item:hover {
-  transform: translateX(4px);
-  border-color: rgba(94, 219, 255, 0.5);
-  background: rgba(14, 28, 58, 0.8);
-}
-
-.pillar-dot {
-  flex-shrink: 0;
-  width: 8px;
-  height: 8px;
-  margin-top: 6px;
-  border-radius: 50%;
-  background: #59d1ff;
-  box-shadow: 0 0 10px #59d1ff;
-}
-
-.about-pillar-item strong {
-  display: block;
-  font-size: 15px;
-  font-weight: 700;
-  color: #f1f7ff;
-  margin-bottom: 2px;
-}
-
-.about-pillar-item small {
-  display: block;
-  font-size: 13px;
-  color: #9cb1d4;
-  line-height: 1.45;
-}
-
-/* The right-column glass story card */
-.about-story-card {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  padding: clamp(28px, 4vw, 44px);
-  border-radius: 26px;
-  background:
-    radial-gradient(ellipse at 100% 0%, rgba(56, 191, 255, 0.16), transparent 55%),
-    radial-gradient(ellipse at 0% 100%, rgba(139, 92, 246, 0.14), transparent 50%),
-    linear-gradient(150deg, rgba(8, 20, 44, 0.82), rgba(5, 11, 26, 0.92));
-  border: 1px solid rgba(131, 186, 255, 0.3);
-  box-shadow: 0 28px 75px rgba(0, 0, 0, 0.65), inset 0 1px rgba(255, 255, 255, 0.14);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  transition: transform .4s var(--ease-out), border-color .35s, box-shadow .35s;
-}
-
-.about-story-card:hover {
-  transform: translateY(-4px);
-  border-color: rgba(94, 219, 255, 0.55);
-  box-shadow: 0 34px 85px rgba(0, 0, 0, 0.8), 0 0 35px rgba(56, 191, 255, 0.2), inset 0 1px rgba(255, 255, 255, 0.22);
-}
-
-.about-card-badge {
-  display: inline-flex;
-  align-items: center;
-  width: fit-content;
-  padding: 5px 12px;
-  margin-bottom: 22px;
-  border-radius: 999px;
-  font-size: 10px;
-  font-weight: 750;
-  letter-spacing: .16em;
-  color: #7ee0ff;
-  background: rgba(56, 191, 255, 0.12);
-  border: 1px solid rgba(89, 209, 255, 0.35);
-}
-
 .about-lead {
   font-size: clamp(17px, 1.4vw, 19px);
   line-height: 1.6;
@@ -294,7 +204,7 @@ body.about-cosmic-site .about h2 {
   border-radius: 999px;
 }
 
-/* About page: 03 / Core Values & Operating Principles */
+/* About page: Core Values & Operating Principles */
 .values-section-heading {
   margin-bottom: 34px;
 }
@@ -371,48 +281,6 @@ body.about-cosmic-site .about h2 {
   font-size: 14.5px;
   line-height: 1.68;
   color: #a9beda;
-}
-
-/* Bottom banner on About page */
-.about-connect-banner {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 28px;
-  padding: clamp(28px, 4vw, 44px) clamp(28px, 4vw, 52px);
-  border-radius: 26px;
-  background:
-    radial-gradient(ellipse at 85% 20%, rgba(56, 191, 255, 0.18), transparent 50%),
-    radial-gradient(ellipse at 15% 85%, rgba(139, 92, 246, 0.16), transparent 50%),
-    linear-gradient(140deg, rgba(9, 21, 46, 0.85), rgba(5, 11, 25, 0.95));
-  border: 1px solid rgba(131, 186, 255, 0.3);
-  box-shadow: 0 24px 65px rgba(0, 0, 0, 0.6), inset 0 1px rgba(255, 255, 255, 0.12);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-}
-
-.about-banner-copy h3 {
-  margin: 0 0 8px;
-  font-size: clamp(22px, 2.5vw, 30px);
-  font-weight: 750;
-  color: #f4f8ff;
-  letter-spacing: -.02em;
-}
-
-.about-banner-copy p {
-  max-width: 54ch;
-  margin: 0;
-  font-size: 15px;
-  line-height: 1.6;
-  color: #b0c2df;
-}
-
-.about-banner-actions {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 12px;
 }
 
 /* Domains & systems */
@@ -820,40 +688,16 @@ body.domains-page .service-card .service-index {
   letter-spacing: .16em;
 }
 
-/* Join card in the team section of About us */
-.join-card {
-  display: flex;
-  flex-direction: row;
-  align-items: center;
-  justify-content: space-between;
-  gap: 28px;
-  padding: clamp(28px, 4vw, 44px) clamp(26px, 4.5vw, 52px);
-  border-radius: 26px;
-  background:
-    radial-gradient(ellipse at 90% 10%, #2b7fff33, transparent 50%),
-    radial-gradient(ellipse at 10% 90%, #9b4dff26, transparent 50%),
-    linear-gradient(135deg, #09152de8, #060c1cf2);
-}
-.join-eyebrow {
-  margin-bottom: 10px;
-  color: #83d7ff;
-}
-.join-card h3 {
-  margin: 0 0 8px;
-  font-size: clamp(24px, 2.8vw, 34px);
-}
-.join-card-actions {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  gap: 8px;
-  flex-shrink: 0;
-}
-.join-email-hint {
-  color: #8fa5ca;
-  font-size: 13px;
-  font-weight: 500;
-}
+/* About page: mission and vision stacked beside the intro */
+.about-direction { display: grid; align-content: center; gap: 18px; }
+.about-intro-col .about-domains-strip { margin-bottom: 0; }
+
+/* About page: two closing cards, for clients and for future teammates */
+.closing-card { display: flex; flex-direction: column; align-items: flex-start; }
+.closing-card .eyebrow { margin-bottom: 14px; color: #83d7ff; }
+.closing-card h3 { margin: 0 0 8px; font-size: clamp(22px, 2.4vw, 30px); }
+.closing-card p { margin: 0 0 24px; }
+.closing-card .button { margin-top: auto; }
 
 /* 404 Page */
 body.not-found-page {
@@ -930,12 +774,6 @@ body.not-found-page .page-hero-actions {
   .showcase-tab { padding: 10px 12px; }
   .card-grid, body.domains-page .services-grid { grid-template-columns: 1fr; }
   .info-card { padding: 24px; }
-  .about-connect-banner { flex-direction: column; align-items: flex-start; gap: 20px; padding: 26px 20px; }
-  .about-banner-actions { width: 100%; flex-direction: column; align-items: stretch; }
-  .about-banner-actions .button { width: 100%; justify-content: center; }
-  .join-card { flex-direction: column; align-items: flex-start; padding: 26px 22px; }
-  .join-card-actions { align-items: stretch; width: 100%; }
-  .join-email-hint { align-self: center; }
   .showcase-tabs { grid-template-columns: 1fr; }
   .showcase-head { flex-direction: column; align-items: flex-start; gap: 10px; }
   .showcase-live-btn { margin-left: 0; }

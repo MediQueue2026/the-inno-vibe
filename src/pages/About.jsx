@@ -3,6 +3,7 @@ import { Reveal } from '../hooks/useReveal.jsx';
 import { usePageTitle } from '../hooks/usePageTitle.js';
 import { useCountUp } from '../hooks/useCountUp.js';
 import PageHero, { AnimatedWords } from '../components/PageHero.jsx';
+import Approach from '../components/Approach.jsx';
 import TeamSection from '../components/TeamSection.jsx';
 import lockup from '../assets/theinnovibe-brand-lockup.jpg';
 import { services } from '../services.js';
@@ -84,8 +85,8 @@ export default function About() {
         </>}
         jumps={[
           { href: '#who-we-are', label: 'Who we are' },
-          { href: '#mission', label: 'Mission & vision' },
           { href: '#values', label: 'Our values' },
+          { href: '#approach', label: 'How we build' },
           { href: '#team', label: 'Our team' }
         ]}
         visual={<AboutOrbit />}
@@ -104,33 +105,6 @@ export default function About() {
             Fresh thinking.<br />
             <span className="gradient-text">Engineered into solutions.</span>
           </h2>
-          <div className="about-pillars" aria-label="Core pillars">
-            <div className="about-pillar-item">
-              <span className="pillar-dot" aria-hidden="true"></span>
-              <div>
-                <strong>Product Thinking</strong>
-                <small>Grounding systems in real human workflows</small>
-              </div>
-            </div>
-            <div className="about-pillar-item">
-              <span className="pillar-dot" aria-hidden="true"></span>
-              <div>
-                <strong>Modern Engineering</strong>
-                <small>Scalable, maintainable code built to endure</small>
-              </div>
-            </div>
-            <div className="about-pillar-item">
-              <span className="pillar-dot" aria-hidden="true"></span>
-              <div>
-                <strong>Human-Centered Design</strong>
-                <small>Intuitive interfaces that remove daily friction</small>
-              </div>
-            </div>
-          </div>
-        </Reveal>
-
-        <Reveal className="about-story-card">
-          <div className="about-card-badge">THEINNOVIBE AT A GLANCE</div>
           <p className="about-lead">
             We’re TheInnoVibe — a technology studio creating software that simplifies everyday life.
           </p>
@@ -144,15 +118,12 @@ export default function About() {
             <span className="about-domain-pill">Education</span>
           </div>
         </Reveal>
-      </section>
 
-      <section className="page-section section-wrap band" id="mission">
-        <span className="eyebrow"><span className="section-number">02 /</span> MISSION & VISION</span>
-        <div className="card-grid">
+        <div className="about-direction" id="mission">
           <Reveal as="article" className="info-card mission-card">
             <div className="info-card-top">
               <span className="value-icon" aria-hidden="true">◎</span>
-              <span className="info-card-badge">01 / PURPOSE</span>
+              <span className="info-card-badge">PURPOSE</span>
             </div>
             <h3>Our mission</h3>
             <p>To turn real-world challenges into purposeful software engineered for the people who use it every day.</p>
@@ -160,7 +131,7 @@ export default function About() {
           <Reveal as="article" className="info-card vision-card">
             <div className="info-card-top">
               <span className="value-icon" aria-hidden="true">✧</span>
-              <span className="info-card-badge">02 / DIRECTION</span>
+              <span className="info-card-badge">DIRECTION</span>
             </div>
             <h3>Our vision</h3>
             <p>Everyday digital systems that feel calmer, clearer, and genuinely friction-free.</p>
@@ -169,7 +140,7 @@ export default function About() {
       </section>
 
       <section className="page-section section-wrap" id="values">
-        <span className="eyebrow"><span className="section-number">03 /</span> OUR CORE VALUES</span>
+        <span className="eyebrow"><span className="section-number">02 /</span> OUR CORE VALUES</span>
         <Reveal className="approach-heading values-section-heading">
           <h2>Principles that guide<br /><span className="gradient-text">every product we build.</span></h2>
           <p>The engineering mindset, ethical standards, and cultural philosophy behind our work.</p>
@@ -186,21 +157,27 @@ export default function About() {
             </Reveal>
           ))}
         </div>
-
-        <Reveal className="about-connect-banner">
-          <div className="about-banner-copy">
-            <h3>Ready to see what we’re building?</h3>
-            <p>Explore our active domains and the systems we’re designing for them.</p>
-          </div>
-          <div className="about-banner-actions">
-            <Link className="button button-primary" to="/domains">
-              Explore our systems <span aria-hidden="true">→</span>
-            </Link>
-          </div>
-        </Reveal>
       </section>
 
-      <TeamSection />
+      <Approach number="03" />
+      <TeamSection number="04" />
+
+      <section className="page-section section-wrap" id="join">
+        <div className="card-grid">
+          <Reveal as="article" className="info-card closing-card">
+            <span className="eyebrow"><span className="status-dot"></span> WORK WITH US</span>
+            <h3>Have a project in mind?</h3>
+            <p>Tell us the problem you want to solve and who it’s for. You don’t need a technical spec.</p>
+            <Link className="button button-primary" to="/#connect">Start a project <span aria-hidden="true">→</span></Link>
+          </Reveal>
+          <Reveal as="article" className="info-card closing-card">
+            <span className="eyebrow"><span className="status-dot"></span> CAREERS & COLLABORATION</span>
+            <h3>Want to build with us?</h3>
+            <p>We’re always happy to hear from engineers, designers and problem-solvers who care about purposeful technology.</p>
+            <a className="button button-secondary" href="mailto:theinnovibe@gmail.com?subject=Joining%20TheInnoVibe">Get in touch <span aria-hidden="true">↗</span></a>
+          </Reveal>
+        </div>
+      </section>
     </>
   );
 }
