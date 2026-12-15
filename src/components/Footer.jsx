@@ -40,6 +40,10 @@ export default function Footer() {
       <div className="footer-wordmark" aria-hidden="true">TheInnoVibe</div>
       <div className="section-wrap footer-bottom">
         <span>© {new Date().getFullYear()} TheInnoVibe. All rights reserved.</span>
+        <nav className="footer-legal" aria-label="Legal">
+          <Link to="/privacy">Privacy Policy</Link>
+          <Link to="/terms">Terms of Service</Link>
+        </nav>
         <a href="#main" className="back-top" onClick={event => { event.preventDefault(); window.scrollTo({ top: 0 }); }}>Back to top <span aria-hidden="true">↑</span></a>
       </div>
     </footer>

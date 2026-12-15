@@ -28,7 +28,7 @@ Run `npm run build` and upload the generated `dist/` folder to any static web ho
 
 ## Content
 
-- Pages are in `src/pages/`: Home (`/`), About us (`/about`, which includes the team at `/about#team`) and Domains & systems (`/domains`). `/team` redirects to `/about#team`. Shared sections are React components in `src/components/`.
+- Pages are in `src/pages/`: Home (`/`), About us (`/about`, which includes the team at `/about#team`) and Domains & systems (`/domains`). `/team` redirects to `/about#team`. Privacy Policy (`/privacy`) and Terms of Service (`/terms`) are linked in the footer; update the privacy page before adding analytics, cookies or forms. Shared sections are React components in `src/components/`.
 - Project and domain details are in `src/projects.js`; services are in `src/services.js`. Home page FAQs are in `src/faqs.js`. Team members are in `src/team.js` (placeholders until real profiles are added).
 - Original supplied branding is in `src/assets/`: `theinnovibe-icon.png` (round logo in the header and footer) and `theinnovibe-brand-lockup.jpg` (bulb with wordmark, shown in the About us and Domains & systems heroes). The social share image is in `public/`.
 - The home page hero uses only the interactive 3D bulb.
