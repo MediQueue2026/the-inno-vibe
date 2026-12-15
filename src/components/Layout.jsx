@@ -41,7 +41,7 @@ export default function Layout() {
     document.body.classList.toggle('cosmic-site', pathname === '/');
     document.body.classList.toggle('about-cosmic-site', pathname === '/about');
     document.body.classList.toggle('domains-page', pathname === '/domains');
-    document.body.classList.toggle('not-found-page', !['/', '/about', '/domains'].includes(pathname));
+    document.body.classList.toggle('not-found-page', !['/', '/about', '/domains', '/privacy', '/terms'].includes(pathname));
     return () => {
       document.body.classList.remove('cosmic-site', 'about-cosmic-site', 'domains-page', 'not-found-page');
     };
