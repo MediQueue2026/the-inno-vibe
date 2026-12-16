@@ -459,6 +459,18 @@ h2 { margin: 0; font-size: var(--fs-h2); font-weight: 750; line-height: 1.2; let
   .footer-bottom { flex-direction: column; align-items: flex-start; gap: 8px; }
 }
 
+/* Floating WhatsApp button: below the header (z-index 40) so the mobile menu covers it */
+.whatsapp-float { position: fixed; right: calc(20px + env(safe-area-inset-right)); bottom: calc(20px + env(safe-area-inset-bottom)); z-index: 30; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: #0a1428; color: #83dfff; border: 1px solid #62ceff80; box-shadow: 0 4px 16px #00000066, 0 0 14px #4cddff2e; transition: background .2s, border-color .2s, box-shadow .2s; }
+.whatsapp-float:hover, .whatsapp-float:focus-visible { background: #102849; border-color: #62ceff; border-radius: 50%; box-shadow: 0 4px 16px #00000066, 0 0 20px #4cddff66; }
+/* Message shown beside the icon on hover or keyboard focus */
+.whatsapp-float-tip { position: absolute; right: calc(100% + 10px); top: 50%; padding: 8px 14px; border: 1px solid #83baff3d; border-radius: 10px; background: #0a1428; color: #e4f2ff; font-size: 13px; font-weight: 600; line-height: 1.4; white-space: nowrap; pointer-events: none; opacity: 0; visibility: hidden; transform: translate(6px, -50%); transition: opacity .2s, transform .2s var(--ease-out), visibility .2s; }
+.whatsapp-float:focus-visible .whatsapp-float-tip { opacity: 1; visibility: visible; transform: translate(0, -50%); }
+@media (hover: hover) {
+  .whatsapp-float:hover .whatsapp-float-tip { opacity: 1; visibility: visible; transform: translate(0, -50%); }
+}
+/* Room at the end of the page so the icon never covers the "Back to top" row */
+.site-footer:has(+ .whatsapp-float) { padding-bottom: 72px; }
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition: none !important; animation: none !important; }

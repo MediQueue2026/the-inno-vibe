@@ -3,6 +3,7 @@ import { Outlet, useLocation } from 'react-router';
 import { MotionContext } from '../motion.js';
 import Header from './Header.jsx';
 import Footer from './Footer.jsx';
+import WhatsAppButton from './WhatsAppButton.jsx';
 
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 
@@ -55,6 +56,7 @@ export default function Layout() {
         <Outlet context={{ toggleMotion: () => setPaused(value => !value) }} />
       </main>
       <Footer />
+      <WhatsAppButton />
     </MotionContext.Provider>
   );
 }
