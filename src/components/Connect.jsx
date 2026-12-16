@@ -1,4 +1,5 @@
 import { Reveal } from '../hooks/useReveal.jsx';
+import { whatsappUrl } from '../whatsapp.js';
 
 const EMAIL = 'theinnovibe@gmail.com';
 // A promise shown next to the call to action. Only change it to something the team
@@ -35,6 +36,11 @@ export default function Connect() {
             <a className="button button-primary" href={`mailto:${EMAIL}?subject=New%20project%20enquiry`}>
               Start a Project <span aria-hidden="true">&rarr;</span>
             </a>
+            {whatsappUrl && (
+              <a className="button button-secondary" href={whatsappUrl} target="_blank" rel="noopener">
+                Chat on WhatsApp <span aria-hidden="true">↗</span>
+              </a>
+            )}
           </div>
           <ul className="connect-assurances" aria-label="What happens after you get in touch">
             <li><span className="connect-assurance-dot" aria-hidden="true"></span><span>We reply within <strong>{RESPONSE_TIME}</strong></span></li>
