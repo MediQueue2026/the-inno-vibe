@@ -1,4 +1,8 @@
 import IdeaScene from './IdeaScene.jsx';
+import { HangingOrnaments } from './Christmas.jsx';
+import { isChristmasSeason, seasonYear } from '../christmas.js';
+
+const festive = isChristmasSeason();
 
 // The headline steps forward line by line and gains brightness,
 // like an idea coming into focus — the story the film below continues.
@@ -7,10 +11,12 @@ const HEADLINE = ['Think beyond.', 'Build better.', 'Vibe different.'];
 export default function Hero() {
   return (
     <section className="hero section-wrap dark-hero" id="home" aria-labelledby="hero-title">
+      {festive && <HangingOrnaments className="is-home" />}
       <div className="hero-copy">
         <p className="hero-meta">
           <span className="status-dot" aria-hidden="true"></span>
           Technology studio <span aria-hidden="true">/</span> Software · Web · AI
+          {festive && <span className="hero-season-chip">✦ Booking {seasonYear()} projects</span>}
         </p>
 
         <h1 id="hero-title" className="hero-cascade">

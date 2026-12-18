@@ -6,6 +6,7 @@ import './styles/experience.css';
 import './styles/pages.css';
 import './styles/page-heroes.css';
 import './styles/cosmic-home.css';
+import './styles/christmas.css';
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>

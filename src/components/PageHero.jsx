@@ -1,5 +1,14 @@
 import { Fragment } from 'react';
 import { Link } from 'react-router';
+import { HangingOrnaments } from './Christmas.jsx';
+import { isChristmasSeason } from '../christmas.js';
+
+const festive = isChristmasSeason();
+const PAGE_ORNAMENTS = [
+  { kind: 'star', tone: 'gold', x: '88%', drop: 54, size: 28 },
+  { kind: 'sphere', tone: 'cyan', x: '93%', drop: 104, size: 36 },
+  { kind: 'gem', tone: 'violet', x: '97.5%', drop: 70, size: 26 },
+];
 
 // Splits text into words that animate in one after another (see .word in pages.css).
 export function AnimatedWords({ text, start = 0 }) {
@@ -22,6 +31,7 @@ export default function PageHero({ variant = 'plain', eyebrow, crumb, title, chi
         <span className="aurora aurora-2"></span>
         {decor}
       </div>
+      {festive && <HangingOrnaments items={PAGE_ORNAMENTS} className="is-page" />}
       <div className="section-wrap page-hero-inner">
         <div className="page-hero-copy">
           {crumb && (

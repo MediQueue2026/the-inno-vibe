@@ -1,0 +1,365 @@
+/* Christmas season (body.christmas-season, 1 Dec – 6 Jan, see src/christmas.js).
+   Layered over the cosmic dark theme: same navy, cyan and violet, with a warm festive red and gold as accents. */
+
+body.christmas-season {
+  --xmas-red: #ff5d7a;
+  --xmas-gold: #ffd36b;
+  --xmas-pine: #4fe3a8;
+}
+
+/* Snow: above the page, below the header (40) and floating buttons (30). */
+.xmas-snow {
+  position: fixed;
+  inset: 0;
+  z-index: 25;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+}
+
+/* Fairy lights hanging from the header's bottom edge. */
+.xmas-lights {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 100%;
+  height: 18px;
+  display: flex;
+  justify-content: space-between;
+  padding-inline: 12px;
+  pointer-events: none;
+  /* The wire: a shallow scalloped curve between bulbs */
+  background:
+    radial-gradient(ellipse 50% 10px at 50% 0, transparent 0 calc(100% - 1.5px), #8fb8ff47 calc(100% - 1px), transparent 100%)
+    0 -3px / calc((100% - 24px) / 27) 14px repeat-x;
+  background-origin: content-box;
+}
+.xmas-bulb {
+  --c: #4cddff;
+  position: relative;
+  width: 7px;
+  height: 10px;
+  margin-top: 4px;
+  border-radius: 50% 50% 50% 50% / 40% 40% 60% 60%;
+  background: var(--c);
+  box-shadow: 0 0 6px var(--c), 0 0 14px color-mix(in srgb, var(--c) 55%, transparent);
+  animation: xmas-twinkle 2.4s ease-in-out infinite;
+  animation-delay: calc(var(--i) * -0.37s);
+}
+.xmas-bulb::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: -3px;
+  width: 5px;
+  height: 3px;
+  border-radius: 1px;
+  background: #3a4a6b;
+  transform: translateX(-50%);
+}
+.xmas-bulb:nth-child(5n + 1) { --c: #4cddff; }
+.xmas-bulb:nth-child(5n + 2) { --c: var(--xmas-red); }
+.xmas-bulb:nth-child(5n + 3) { --c: var(--xmas-gold); }
+.xmas-bulb:nth-child(5n + 4) { --c: #b88aff; }
+.xmas-bulb:nth-child(5n + 5) { --c: var(--xmas-pine); }
+
+@keyframes xmas-twinkle {
+  0%, 100% { opacity: 1; filter: brightness(1.1); }
+  50% { opacity: .35; filter: brightness(.7); box-shadow: 0 0 2px var(--c); }
+}
+
+/* Fewer bulbs on small screens; hide them while the mobile menu is open. */
+@media (max-width: 860px) {
+  .xmas-bulb:nth-child(n + 15) { display: none; }
+  .xmas-lights { background-size: calc((100% - 24px) / 13) 14px; }
+  .site-header.is-menu-open .xmas-lights { display: none; }
+}
+
+/* A small Santa hat tipped over the logo mark in the header. */
+body.christmas-season .site-header .brand { position: relative; }
+body.christmas-season .site-header .brand::before {
+  content: "";
+  position: absolute;
+  left: -9px;
+  top: -13px;
+  width: 34px;
+  height: 28px;
+  z-index: 1;
+  transform: rotate(-22deg);
+  pointer-events: none;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 34 28'%3E%3Cpath d='M4 22 C6 10 13 3 22 4 C27 5 30 10 31 15 L27 13 C26 17 24 20 24 22 Z' fill='%23e8395a'/%3E%3Cpath d='M9 15 C12 9 17 6 22 6' stroke='%23ff7f97' stroke-width='1.5' fill='none' stroke-linecap='round' opacity='.6'/%3E%3Crect x='2' y='20' width='25' height='6' rx='3' fill='%23f4f8ff'/%3E%3Ccircle cx='30' cy='16' r='3.4' fill='%23f4f8ff'/%3E%3C/svg%3E") center / contain no-repeat;
+  filter: drop-shadow(0 2px 3px #0008);
+  transition: transform .3s var(--ease-out);
+}
+body.christmas-season .site-header.is-compact .brand::before { left: -8px; top: -11px; width: 30px; height: 25px; }
+body.christmas-season .site-header .brand:hover::before { transform: rotate(-12deg) translateY(-2px); }
+
+/* Festive red-and-gold glint on the brand dot. */
+body.christmas-season .brand-dot { color: var(--xmas-red); text-shadow: 0 0 10px #ff5d7a80; }
+
+/* Footer greeting. */
+/* ---------- Welcome greeting card: slides in bottom-right, beside the WhatsApp button ---------- */
+.season-greeting {
+  position: fixed;
+  right: calc(92px + env(safe-area-inset-right));
+  bottom: calc(20px + env(safe-area-inset-bottom));
+  z-index: 31;
+  overflow: hidden;
+  width: min(360px, calc(100vw - 112px));
+  padding: 20px 22px 18px;
+  border: 1px solid #ffd36b38;
+  border-radius: 16px;
+  background:
+    radial-gradient(120% 90% at 100% 0, #ffd36b1a, transparent 60%),
+    radial-gradient(90% 80% at 0 100%, #4cddff12, transparent 60%),
+    #0a1224f2;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow: 0 20px 50px #000a, 0 0 0 1px #ffffff08 inset, 0 0 30px #ffd36b14;
+  opacity: 0;
+  transform: translateY(24px) scale(.98);
+  pointer-events: none;
+  transition: opacity .5s var(--ease-out), transform .6s var(--ease-out);
+}
+.season-greeting.is-shown { opacity: 1; transform: none; pointer-events: auto; }
+.season-greeting.is-leaving { opacity: 0; transform: translateY(16px); transition-duration: .3s; }
+/* Gold hairline across the top edge */
+.season-greeting::before {
+  content: "";
+  position: absolute;
+  left: 22px; right: 22px; top: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #ffd36b, transparent);
+}
+.season-greeting-kicker {
+  position: relative;
+  display: block;
+  margin-bottom: 8px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: var(--xmas-gold);
+}
+.season-greeting p {
+  position: relative;
+  max-width: 260px;
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 17px;
+  font-weight: 650;
+  line-height: 1.45;
+  letter-spacing: -.01em;
+  color: #f4f7ff;
+}
+.season-greeting-year {
+  position: absolute;
+  right: -8px;
+  bottom: -18px;
+  font-family: var(--font-display);
+  font-size: 92px;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -.05em;
+  color: transparent;
+  -webkit-text-stroke: 1px #ffd36b3d;
+  pointer-events: none;
+}
+.season-greeting-actions { position: relative; margin-top: 14px; }
+.season-greeting-cta {
+  color: var(--xmas-gold);
+  font-size: 14px;
+  font-weight: 600;
+  border-bottom: 1px solid #ffd36b4d;
+  transition: color .2s, border-color .2s;
+}
+.season-greeting-cta:hover { color: #ffe6ad; border-color: #ffe6ad; }
+.season-greeting-close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: #7484a5;
+  transition: color .2s, background .2s;
+}
+.season-greeting-close:hover { color: #f4f7ff; background: #ffffff0f; }
+
+/* Phones: leave room on the right for the WhatsApp button; hide under the open menu. */
+@media (max-width: 860px) {
+  .season-greeting { left: 12px; width: auto; right: 88px; padding: 16px 16px 14px; }
+  .season-greeting p { font-size: 15px; }
+  .season-greeting-year { font-size: 72px; }
+  body.menu-open .season-greeting { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .season-greeting { transition: opacity .2s; transform: none; }
+}
+
+/* ---------- Season ribbon: slim bar above the header with the countdown ---------- */
+.season-ribbon {
+  position: relative;
+  z-index: 41;
+  border-bottom: 1px solid #ffd36b24;
+  background:
+    linear-gradient(90deg, #ff5d7a12, transparent 30%, transparent 70%, #4cddff12),
+    #050b19;
+  color: #c2cce2;
+  font-size: 13px;
+}
+.season-ribbon::after {
+  /* A thin gold shimmer running along the bottom edge */
+  content: "";
+  position: absolute;
+  left: 0; right: 0; bottom: -1px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #ffd36b 50%, transparent) 0 0 / 40% 100% no-repeat;
+  animation: season-shimmer 6s ease-in-out infinite;
+}
+@keyframes season-shimmer { 0% { background-position: -40% 0; } 100% { background-position: 140% 0; } }
+.season-ribbon-inner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  max-width: 1340px;
+  min-height: 40px;
+  margin-inline: auto;
+  padding: 6px 52px 6px var(--gutter);
+  position: relative;
+}
+.season-ribbon-mark { color: var(--xmas-gold); text-shadow: 0 0 10px #ffd36b80; }
+.season-ribbon-text { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; margin: 0; }
+.season-ribbon-text strong { color: #f4f7ff; font-weight: 650; }
+.season-ribbon-sep { color: #7484a5; }
+.season-ribbon-label { color: #a0aec9; }
+.season-countdown { display: inline-flex; gap: 6px; font-family: var(--font-mono); font-size: 12px; color: #7484a5; }
+.season-countdown > span {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 1px;
+  padding: 2px 7px;
+  border: 1px solid #83baff29;
+  border-radius: 6px;
+  background: #0a1428;
+}
+.season-countdown b { color: #dff3ff; font-weight: 600; font-variant-numeric: tabular-nums; }
+.season-ribbon-cta {
+  flex: none;
+  color: var(--xmas-gold);
+  font-weight: 600;
+  white-space: nowrap;
+  border-bottom: 1px solid #ffd36b4d;
+  transition: color .2s, border-color .2s;
+}
+.season-ribbon-cta:hover { color: #ffe6ad; border-color: #ffe6ad; }
+.season-ribbon-close {
+  position: absolute;
+  right: 14px;
+  top: 50%;
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: #7484a5;
+  transform: translateY(-50%);
+  transition: color .2s, background .2s;
+}
+.season-ribbon-close:hover { color: #f4f7ff; background: #ffffff0f; }
+
+@media (max-width: 860px) {
+  .season-ribbon-inner { justify-content: flex-start; gap: 10px; padding: 8px 48px 8px 16px; font-size: 12px; }
+  .season-ribbon-mark, .season-ribbon-sep, .season-ribbon-cta { display: none; }
+  .season-ribbon-text strong { display: none; }
+  .season-countdown { font-size: 11px; gap: 4px; }
+  .season-countdown > span { padding: 1px 5px; }
+  body.menu-open .season-ribbon { display: none; }
+}
+
+/* ---------- Hero chip next to the studio line ---------- */
+.hero-season-chip {
+  display: inline-flex;
+  align-items: center;
+  margin-left: 4px;
+  padding: 3px 10px;
+  border: 1px solid #ffd36b40;
+  border-radius: 999px;
+  background: #ffd36b0f;
+  color: var(--xmas-gold);
+  white-space: nowrap;
+}
+
+/* ---------- Hanging line-art ornaments ---------- */
+.xmas-ornaments {
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+.xmas-ornament {
+  --tone: #4cddff;
+  position: absolute;
+  top: 0;
+  left: var(--x);
+  width: var(--size);
+  transform-origin: 50% 0;
+  animation: ornament-sway 6s ease-in-out infinite;
+  animation-delay: var(--d);
+}
+/* The thread */
+.xmas-ornament::before {
+  content: "";
+  display: block;
+  width: 1px;
+  height: var(--drop);
+  margin-inline: auto;
+  background: linear-gradient(#8fb8ff00, color-mix(in srgb, var(--tone) 55%, #8fb8ff));
+  opacity: .6;
+}
+.xmas-ornament svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-top: -1px;
+  fill: color-mix(in srgb, var(--tone) 8%, transparent);
+  stroke: var(--tone);
+  stroke-width: 1.3;
+  stroke-linejoin: round;
+  filter: drop-shadow(0 0 8px color-mix(in srgb, var(--tone) 45%, transparent));
+}
+.xmas-ornament.is-cyan { --tone: #4cddff; }
+.xmas-ornament.is-violet { --tone: #b88aff; }
+.xmas-ornament.is-gold { --tone: #ffd36b; }
+
+@keyframes ornament-sway {
+  0%, 100% { transform: rotate(3deg); }
+  50% { transform: rotate(-3deg); }
+}
+
+/* Inner page heroes keep their ornaments to the right edge; phones get a lighter touch. */
+@media (max-width: 860px) {
+  .xmas-ornaments.is-home .xmas-ornament:nth-child(-n + 2) { display: none; }
+  .xmas-ornaments.is-page .xmas-ornament:nth-child(1) { display: none; }
+  .xmas-ornament:last-child { left: auto; right: 18px; }
+  .xmas-ornaments.is-page .xmas-ornament:nth-child(2) { left: auto; right: 58px; }
+  .xmas-ornament { width: calc(var(--size) * .8); }
+  .xmas-ornament::before { height: calc(var(--drop) * .6); }
+}
+
+/* Reduced motion / paused: lights stay lit but still, ornaments stop swaying. */
+body.motion-paused :is(.xmas-bulb, .xmas-ornament) { animation: none; }
+body.motion-paused .season-ribbon::after { animation: none; }
+@media (prefers-reduced-motion: reduce) {
+  .xmas-bulb, .xmas-ornament, .season-ribbon::after { animation: none; }
+}
