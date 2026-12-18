@@ -4,7 +4,7 @@ import { MotionContext } from '../motion.js';
 import Header from './Header.jsx';
 import Footer from './Footer.jsx';
 import WhatsAppButton from './WhatsAppButton.jsx';
-import { ChristmasSnow, SeasonGreeting, SeasonRibbon } from './Christmas.jsx';
+import { ChristmasSnow, SeasonGreeting, SeasonMusic, SeasonRibbon } from './Christmas.jsx';
 import { isChristmasSeason } from '../christmas.js';
 
 const festive = isChristmasSeason();
@@ -68,6 +68,7 @@ export default function Layout() {
       <WhatsAppButton />
       {festive && <ChristmasSnow />}
       {festive && <SeasonGreeting />}
+      {festive && <SeasonMusic />}
     </MotionContext.Provider>
   );
 }
