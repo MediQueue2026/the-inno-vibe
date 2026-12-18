@@ -16,6 +16,19 @@ function Snowfall() {
     let frame = 0;
     let last = performance.now();
 
+    // One soft, glowing flake drawn once; each flake is then a cheap scaled copy
+    // (canvas shadowBlur per flake per frame was costly and slowed scroll animations).
+    const sprite = document.createElement('canvas');
+    sprite.width = sprite.height = 32;
+    const sctx = sprite.getContext('2d');
+    const glow = sctx.createRadialGradient(16, 16, 0, 16, 16, 16);
+    glow.addColorStop(0, 'rgba(240, 250, 255, 1)');
+    glow.addColorStop(0.28, 'rgba(222, 242, 255, 0.95)');
+    glow.addColorStop(0.5, 'rgba(120, 210, 255, 0.35)');
+    glow.addColorStop(1, 'rgba(120, 210, 255, 0)');
+    sctx.fillStyle = glow;
+    sctx.fillRect(0, 0, 32, 32);
+
     const makeFlake = (anywhere) => ({
       x: Math.random() * width,
       y: anywhere ? Math.random() * height : -10,
@@ -46,13 +59,11 @@ function Snowfall() {
         flake.drift += dt * 0.8;
         const x = flake.x + Math.sin(flake.drift) * flake.sway;
         if (flake.y > height + 10) Object.assign(flake, makeFlake(false));
-        ctx.beginPath();
-        ctx.arc(x, flake.y, flake.r, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(222, 242, 255, ${flake.alpha})`;
-        ctx.shadowColor = 'rgba(120, 210, 255, 0.8)';
-        ctx.shadowBlur = flake.r * 3;
-        ctx.fill();
+        const size = flake.r * 4;
+        ctx.globalAlpha = flake.alpha;
+        ctx.drawImage(sprite, x - size / 2, flake.y - size / 2, size, size);
       }
+      ctx.globalAlpha = 1;
       frame = requestAnimationFrame(draw);
     };
 
