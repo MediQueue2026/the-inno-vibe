@@ -17,6 +17,49 @@ body.christmas-season {
   pointer-events: none;
 }
 
+/* Music play/pause button, stacked above the WhatsApp button (56px) and matching the site's dark glass. */
+.season-music {
+  position: fixed;
+  right: calc(26px + env(safe-area-inset-right));
+  bottom: calc(90px + env(safe-area-inset-bottom));
+  z-index: 30;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border-radius: 50%;
+  background: #0a1428e6;
+  color: #a0aec9;
+  border: 1px solid #83baff3d;
+  box-shadow: 0 4px 16px #00000066;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  transition: color .2s, border-color .2s, box-shadow .2s, background .2s, transform .25s var(--ease-out);
+}
+.season-music:hover, .season-music:focus-visible { background: #102849; border-color: #62ceff; color: #dff3ff; transform: translateY(-2px); }
+.season-music.is-playing { color: var(--xmas-gold); border-color: #ffd36b66; box-shadow: 0 4px 16px #00000066, 0 0 16px #ffd36b2e; }
+/* Little equaliser that dances while music plays */
+.season-music-bars { display: flex; align-items: flex-end; gap: 2.5px; height: 16px; }
+.season-music-bars i { width: 3px; height: 100%; border-radius: 2px; background: currentColor; transform-origin: bottom; animation: music-bar 1.1s ease-in-out infinite; }
+.season-music-bars i:nth-child(2) { animation-delay: -.45s; animation-duration: 1.3s; }
+.season-music-bars i:nth-child(3) { animation-delay: -.8s; animation-duration: .95s; }
+.season-music-bars i:nth-child(4) { animation-delay: -.2s; animation-duration: 1.2s; }
+@keyframes music-bar { 0%, 100% { transform: scaleY(.3); } 50% { transform: scaleY(1); } }
+.season-music-tip {
+  position: absolute; right: calc(100% + 12px); top: 50%;
+  padding: 6px 12px; border: 1px solid #83baff3d; border-radius: 10px;
+  background: #0a1428; color: #e4f2ff; font-size: 13px; font-weight: 600; white-space: nowrap;
+  pointer-events: none; opacity: 0; visibility: hidden; transform: translate(6px, -50%);
+  transition: opacity .2s, transform .2s var(--ease-out), visibility .2s;
+}
+.season-music:focus-visible .season-music-tip { opacity: 1; visibility: visible; transform: translate(0, -50%); }
+@media (hover: hover) { .season-music:hover .season-music-tip { opacity: 1; visibility: visible; transform: translate(0, -50%); } }
+body.motion-paused .season-music-bars i { animation: none; transform: scaleY(.7); }
+@media (max-width: 860px) { body.menu-open .season-music { display: none; } }
+/* Room under the footer for both floating buttons, so they never cover "Back to top". */
+body.christmas-season .site-footer { padding-bottom: 150px; }
+
 /* Fairy lights hanging from the header's bottom edge. */
 .xmas-lights {
   position: absolute;
@@ -103,7 +146,7 @@ body.christmas-season .brand-dot { color: var(--xmas-red); text-shadow: 0 0 10px
   position: fixed;
   right: calc(92px + env(safe-area-inset-right));
   bottom: calc(20px + env(safe-area-inset-bottom));
-  z-index: 31;
+  z-index: 29; /* above the snow (25), below the music and WhatsApp buttons (30) so their labels show on top */
   overflow: hidden;
   width: min(360px, calc(100vw - 112px));
   padding: 20px 22px 18px;

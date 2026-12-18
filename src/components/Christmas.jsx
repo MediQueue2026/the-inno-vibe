@@ -1,6 +1,7 @@
 import { useContext, useEffect, useRef, useState } from 'react';
 import { MotionContext } from '../motion.js';
 import { seasonYear } from '../christmas.js';
+import { armMusicAutoplay, pauseMusic, playMusic, readMusicChoice, writeMusicChoice } from '../christmasMusic.js';
 
 // Soft, ice-blue snow drifting over the cosmic backdrop. Purely decorative: no pointer events.
 function Snowfall() {
@@ -237,5 +238,50 @@ export function SeasonGreeting() {
         <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
       </button>
     </aside>
+  );
+}
+
+// Round play/pause button above the WhatsApp button for the soft background music.
+export function SeasonMusic() {
+  // 'waiting' = starting as soon as the browser allows sound · 'playing' · 'paused' (chosen by the visitor, kept until the browser closes)
+  const [state, setState] = useState(() => (readMusicChoice() === 'paused' ? 'paused' : 'waiting'));
+
+  useEffect(() => {
+    if (state !== 'waiting') return undefined;
+    return armMusicAutoplay(() => setState('playing'), '.season-music');
+  }, [state]);
+
+  const toggle = async () => {
+    if (state === 'playing') {
+      pauseMusic();
+      writeMusicChoice('paused');
+      setState('paused');
+    } else if (await playMusic()) {
+      writeMusicChoice('playing');
+      setState('playing');
+    }
+  };
+
+  const playing = state === 'playing';
+  const label = playing ? 'Pause music' : 'Play music';
+  return (
+    <button
+      type="button"
+      className={`season-music${playing ? ' is-playing' : ''}`}
+      aria-pressed={playing}
+      aria-label={label}
+      onClick={toggle}
+    >
+      {playing ? (
+        <span className="season-music-bars" aria-hidden="true"><i /><i /><i /><i /></span>
+      ) : (
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+          <path d="M9 18V5l11-2v13" />
+          <circle cx="6.5" cy="18" r="2.5" />
+          <circle cx="17.5" cy="16" r="2.5" />
+        </svg>
+      )}
+      <span className="season-music-tip" aria-hidden="true">{label}</span>
+    </button>
   );
 }

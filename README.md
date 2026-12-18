@@ -15,7 +15,7 @@ Then open the URL Vite prints (usually http://localhost:5173).
 
 ## Publish
 
-Run `npm run build` and upload the generated `dist/` folder to any static web host, such as GitHub Pages, Netlify, or Cloudflare Pages. On Netlify or Cloudflare Pages, set the build command to `npm run build` and the publish directory to `dist`. The site uses client-side routes, so the host must serve `index.html` for unknown paths: `public/_redirects` handles this on Netlify and Cloudflare Pages. On GitHub Pages, copy `dist/index.html` to `dist/404.html` after building.
+Run `npm run build` and upload the generated `dist/` folder to any static web host, such as GitHub Pages, Netlify, or Cloudflare Pages. On Netlify or Cloudflare Pages, set the build command to `npm run build` and the publish directory to `dist`. The site uses client-side routes, so the host must serve `index.html` for unknown paths: `vercel.json` handles this on Vercel (where the site is hosted), and `public/_redirects` on Netlify and Cloudflare Pages. On GitHub Pages, copy `dist/index.html` to `dist/404.html` after building.
 
 ## Design and motion
 
