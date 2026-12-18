@@ -62,17 +62,20 @@ const STEP_LABEL_COUNT = String(framesData.length).padStart(2, '0');
 const DECODED_BUDGET_BYTES = 140 * 1024 * 1024;
 const clamp = (value, min, max) => Math.min(Math.max(value, min), max);
 
-// Lower-end devices / data saver: scrub every other frame.
+// Data saver, very slow connections or genuinely weak devices: scrub every other frame.
+// (Most phones report 4 GB / 4 cores and handle every frame fine, so they get all of them.)
 const isLowEndDevice = () => {
   if (typeof navigator === 'undefined') return false;
   const connection = navigator.connection;
   return Boolean(
     connection?.saveData
     || /(^|-)2g$/.test(connection?.effectiveType ?? '')
-    || (navigator.deviceMemory && navigator.deviceMemory <= 4)
-    || (navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 4)
+    || (navigator.deviceMemory && navigator.deviceMemory <= 2)
+    || (navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 2)
   );
 };
+// How long the film takes to catch up with the scroll (time constant, ms). Higher = silkier glide.
+const EASE_MS = 120;
 
 let webpSupport;
 const detectWebp = () => {
@@ -181,6 +184,7 @@ export default function CinematicStory() {
     let started = false;
     let targetFrame = -1;
     let drawnFrame = -1;
+    let drawnKey = '';
     let indicatorFrame = -1;
     // The drawn frame eases toward the scroll target, so a wheel notch or touch fling
     // plays through the in-between frames instead of jumping several at once.
@@ -229,14 +233,14 @@ export default function CinematicStory() {
         targetFrame = nextTargetFrame;
       }
 
-      // Frame-rate independent easing toward the target (~70ms time constant).
+      // Frame-rate independent easing toward the target.
       const elapsed = clamp(now - lastPaintTime, 0, 64);
       lastPaintTime = now;
       if (playhead < 0 || reducedMotion.matches) {
         playhead = targetFrame;
       } else {
-        playhead += (targetFrame - playhead) * (1 - Math.exp(-elapsed / 70));
-        if (Math.abs(targetFrame - playhead) < 0.5) playhead = targetFrame;
+        playhead += (targetFrame - playhead) * (1 - Math.exp(-elapsed / EASE_MS));
+        if (Math.abs(targetFrame - playhead) < 0.02) playhead = targetFrame;
       }
       const nextFrame = Math.round(playhead / frameStep) * frameStep;
       if (nextFrame !== currentFrame) {
@@ -261,10 +265,31 @@ export default function CinematicStory() {
         setActiveIndex(storyIndex);
       }
 
-      const index = nearestBitmap();
-      if (index >= 0 && index !== drawnFrame) {
-        context.drawImage(bitmaps.get(index), 0, 0, canvas.width, canvas.height);
-        drawnFrame = index;
+      // Blend the two frames either side of the playhead, so motion glides between
+      // frames instead of stepping. Falls back to the nearest decoded frame.
+      const base = clamp(Math.floor(playhead / frameStep) * frameStep, 0, lastFrame);
+      const next = Math.min(base + frameStep, lastFrame);
+      const mix = next > base ? clamp((playhead - base) / frameStep, 0, 1) : 0;
+      const mixStep = Math.round(mix * 24);
+      if (mixStep > 0 && mixStep < 24 && bitmaps.has(base) && bitmaps.has(next)) {
+        const key = `${base}:${mixStep}`;
+        if (key !== drawnKey) {
+          context.globalAlpha = 1;
+          context.drawImage(bitmaps.get(base), 0, 0, canvas.width, canvas.height);
+          context.globalAlpha = mixStep / 24;
+          context.drawImage(bitmaps.get(next), 0, 0, canvas.width, canvas.height);
+          context.globalAlpha = 1;
+          drawnKey = key;
+          drawnFrame = base;
+        }
+      } else {
+        const index = nearestBitmap();
+        if (index >= 0 && `${index}` !== drawnKey) {
+          context.globalAlpha = 1;
+          context.drawImage(bitmaps.get(index), 0, 0, canvas.width, canvas.height);
+          drawnFrame = index;
+          drawnKey = `${index}`;
+        }
       }
 
       // Keep easing until the playhead reaches the scroll position.
@@ -413,6 +438,7 @@ export default function CinematicStory() {
       // Bitmaps are sized to the canvas; re-decode at the new size (blobs stay cached).
       clearBitmaps();
       drawnFrame = -1;
+      drawnKey = '';
       if (started) pumpDecodes();
       schedulePaint();
     };
