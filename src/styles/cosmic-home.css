@@ -1241,6 +1241,13 @@ body.motion-paused .hero-meta { animation: none; }
   to { translate: 0 -18px; }
 }
 
+/* Placeholder icon sits under the canvas, then cross-fades out once the model's shaders are compiled. */
+.cosmic-home .service-model-stage { position: relative; width: 100%; height: 100%; }
+.cosmic-home .service-model-placeholder { position: absolute; inset: 0; transition: opacity .5s ease; }
+.cosmic-home .service-model-stage > div:last-child { opacity: 0; transition: opacity .7s ease; }
+.cosmic-home .service-model-stage.is-ready > div:last-child { opacity: 1; }
+.cosmic-home .service-model-stage.is-ready .service-model-placeholder { opacity: 0; }
+
 .cosmic-home .service-model-fallback {
   width: 100%;
   height: 100%;

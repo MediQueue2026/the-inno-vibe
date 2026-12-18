@@ -1,8 +1,34 @@
-import { Canvas, useFrame } from '@react-three/fiber';
-import { Environment, Lightformer, RoundedBox } from '@react-three/drei';
-import { useMemo, useRef } from 'react';
+import { Canvas, useFrame, useThree } from '@react-three/fiber';
+import { Environment, Lightformer } from '@react-three/drei';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { ACESFilmicToneMapping, CatmullRomCurve3, MathUtils, SRGBColorSpace, Vector3 } from 'three';
+import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
 import { useMotionPaused } from '../motion.js';
+
+// The models use ~150 rounded boxes. Building each one separately (drei's extruded RoundedBox)
+// was the main cost of first load, so each distinct size is built once with three's lighter
+// RoundedBoxGeometry and reused by every mesh and every tile.
+const boxCache = new Map();
+function roundedBox(args, radius, smoothness) {
+  const segments = smoothness >= 5 ? 4 : smoothness >= 4 ? 3 : 2;
+  const key = `${args.join(',')}|${radius}|${segments}`;
+  let geometry = boxCache.get(key);
+  if (!geometry) {
+    const [w, h, d] = args;
+    geometry = new RoundedBoxGeometry(w, h, d, segments, Math.min(radius, w / 2, h / 2, d / 2));
+    boxCache.set(key, geometry);
+  }
+  return geometry;
+}
+
+// Drop-in for drei's <RoundedBox> that uses the shared geometry above.
+function RoundedBox({ args = [1, 1, 1], radius = 0.05, smoothness = 4, castShadow, receiveShadow, children, ...props }) {
+  return (
+    <mesh geometry={roundedBox(args, radius, smoothness)} dispose={null} {...props}>
+      {children}
+    </mesh>
+  );
+}
 
 const softwareModules = [
   { position: [-0.48, -0.25, -0.12], size: [0.42, 0.38, 0.34], phase: 0.8, direction: -1 },
@@ -522,19 +548,38 @@ function AnimatedModel({ type, pointer }) {
   );
 }
 
+// Compiles every shader in the scene in the background (KHR_parallel_shader_compile)
+// before the first frame, so the page never freezes while the GPU programs are built.
+function WarmUp({ onReady }) {
+  const { gl, scene, camera } = useThree();
+  useEffect(() => {
+    let cancelled = false;
+    const finish = () => { if (!cancelled) onReady(); };
+    const compile = gl.compileAsync ? gl.compileAsync(scene, camera) : Promise.resolve();
+    compile.then(finish, finish);
+    return () => { cancelled = true; };
+  }, [gl, scene, camera, onReady]);
+  return null;
+}
+
 // `active` is false while the card is off screen: the canvas then keeps its last
 // frame instead of rendering every frame.
 // `zoom` moves the camera closer (>1) so a model can fill a larger tile.
-export default function ServiceModel({ type, pointer, active = true, zoom = 1 }) {
+// `fallback` stays on show, then cross-fades to the model once its shaders are ready.
+export default function ServiceModel({ type, pointer, active = true, zoom = 1, fallback = null }) {
   const paused = useMotionPaused();
   const mobile = matchMedia('(max-width: 700px)').matches;
+  const [ready, setReady] = useState(false);
+  const markReady = useMemo(() => () => setReady(true), []);
 
   return (
+    <div className={`service-model-stage${ready ? ' is-ready' : ''}`}>
+      {fallback && <div className="service-model-placeholder">{fallback}</div>}
     <Canvas
       aria-hidden="true"
       camera={{ position: [0.18, 0.16, 3.05 / zoom], fov: 34 }}
       dpr={mobile ? 1 : [1, 1.25]}
-      frameloop={paused || !active ? 'demand' : 'always'}
+      frameloop={!ready ? 'never' : paused || !active ? 'demand' : 'always'}
       gl={{
         alpha: true,
         antialias: !mobile,
@@ -552,6 +597,8 @@ export default function ServiceModel({ type, pointer, active = true, zoom = 1 })
         <Lightformer form="rect" intensity={1.05} color="#8B5CF6" position={[3, -0.4, -1]} scale={[1.2, 2.5, 1]} />
       </Environment>
       <AnimatedModel type={type} pointer={pointer} />
+      <WarmUp onReady={markReady} />
     </Canvas>
+    </div>
   );
 }

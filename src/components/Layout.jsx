@@ -4,6 +4,10 @@ import { MotionContext } from '../motion.js';
 import Header from './Header.jsx';
 import Footer from './Footer.jsx';
 import WhatsAppButton from './WhatsAppButton.jsx';
+import { ChristmasSnow, SeasonGreeting, SeasonRibbon } from './Christmas.jsx';
+import { isChristmasSeason } from '../christmas.js';
+
+const festive = isChristmasSeason();
 
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 
@@ -39,6 +43,10 @@ export default function Layout() {
   }, []);
 
   useEffect(() => {
+    document.body.classList.toggle('christmas-season', festive);
+  }, []);
+
+  useEffect(() => {
     document.body.classList.toggle('cosmic-site', pathname === '/');
     document.body.classList.toggle('about-cosmic-site', pathname === '/about');
     document.body.classList.toggle('domains-page', pathname === '/domains');
@@ -51,12 +59,15 @@ export default function Layout() {
   return (
     <MotionContext.Provider value={paused}>
       <a className="skip-link" href="#main">Skip to content</a>
+      {festive && <SeasonRibbon />}
       <Header />
       <main id="main">
         <Outlet context={{ toggleMotion: () => setPaused(value => !value) }} />
       </main>
       <Footer />
       <WhatsAppButton />
+      {festive && <ChristmasSnow />}
+      {festive && <SeasonGreeting />}
     </MotionContext.Provider>
   );
 }

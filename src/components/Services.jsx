@@ -63,7 +63,7 @@ function resetCardPointer(event, pointer) {
 function ServiceCard({ service, index, showModels }) {
   const pointer = useRef({ x: 0, y: 0, active: false });
   const modelBox = useRef(null);
-  // Pre-trigger WebGL initialization early before card is fully visible
+  // Becomes true shortly before the card scrolls into view; the 3D model is then mounted.
   const [inView, setInView] = useState(false);
   // Whether the model is on screen right now; off screen it stops rendering frames.
   const [onScreen, setOnScreen] = useState(false);
@@ -72,14 +72,17 @@ function ServiceCard({ service, index, showModels }) {
     if (!showModels) return undefined;
     const box = modelBox.current;
     if (!box) return undefined;
+    // Start building well before the section arrives, one tile after another,
+    // so the four models never all set up in the same moment.
+    let timer = 0;
     const preload = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting) {
-          setInView(true);
+          timer = setTimeout(() => setInView(true), index * 180);
           preload.disconnect();
         }
       },
-      { rootMargin: '600px 0px' }
+      { rootMargin: '1400px 0px' }
     );
     const visibility = new IntersectionObserver(
       ([entry]) => setOnScreen(entry.isIntersecting),
@@ -88,10 +91,20 @@ function ServiceCard({ service, index, showModels }) {
     preload.observe(box);
     visibility.observe(box);
     return () => {
+      clearTimeout(timer);
       preload.disconnect();
       visibility.disconnect();
     };
-  }, [showModels]);
+  }, [showModels, index]);
+
+  const fallbackArt = (
+    <div className="service-model-fallback">
+      <span className="fallback-glow" />
+      <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+        {icons[service.id]}
+      </svg>
+    </div>
+  );
 
   return (
     <Reveal
@@ -102,20 +115,11 @@ function ServiceCard({ service, index, showModels }) {
     >
       {showModels && (
         <div className="service-model" aria-hidden="true" ref={modelBox}>
-          {inView && (
-            <Suspense
-              fallback={
-                <div className="service-model-fallback">
-                  <span className="fallback-glow" />
-                  <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
-                    {icons[service.id]}
-                  </svg>
-                </div>
-              }
-            >
-              <ServiceModel type={service.id} pointer={pointer} active={onScreen} zoom={modelZoom[service.id]} />
+          {inView ? (
+            <Suspense fallback={fallbackArt}>
+              <ServiceModel type={service.id} pointer={pointer} active={onScreen} zoom={modelZoom[service.id]} fallback={fallbackArt} />
             </Suspense>
-          )}
+          ) : fallbackArt}
         </div>
       )}
       <span className="service-index">

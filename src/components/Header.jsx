@@ -2,6 +2,10 @@ import { useEffect, useRef, useState } from 'react';
 import { Link, NavLink } from 'react-router';
 import { pages } from '../navigation.js';
 import Brand from './Brand.jsx';
+import { ChristmasLights } from './Christmas.jsx';
+import { isChristmasSeason } from '../christmas.js';
+
+const festive = isChristmasSeason();
 
 export default function Header() {
   const [open, setOpen] = useState(false);
@@ -89,6 +93,7 @@ export default function Header() {
           </div>
         </nav>
       </div>
+      {festive && <ChristmasLights />}
     </header>
   );
 }
